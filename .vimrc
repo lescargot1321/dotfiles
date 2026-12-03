@@ -27,7 +27,7 @@ colorscheme tokyonight
 
 set termguicolors
 
-" LA BASE wsh.
+" LA BASE. 
 filetype plugin indent on
 set expandtab
 set shiftwidth=3
