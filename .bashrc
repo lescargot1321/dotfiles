@@ -92,7 +92,7 @@ unset color_prompt force_color_prompt
   #esac
 
 # ZE ONE ?
-PS1='\[\e[38;5;205m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]/\W\[\e[0m\] \[\e[38;5;255m\]\\$\[\e[0m\] '
+PS1='\[\e[38;5;198;1m\]@\[\e[0m\] \[\e[38;5;198m\]\W\[\e[0m\] \[\e[38;5;220m\]\$\[\e[0m\] '
 
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
