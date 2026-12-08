@@ -6,29 +6,6 @@ export EDITOR='vim'
 export MANPAGER='less'
 export VISUAL='vim'
 
-# Support colors in less
- #export LESS_TERMCAP_mb=$'\e[1;31m'
- #export LESS_TERMCAP_md=$'\e[1;31m'
- #export LESS_TERMCAP_me=$'\e[0m'
- #export LESS_TERMCAP_se=$'\e[0m'
- #export LESS_TERMCAP_so=$'\e[1;33;44m'
- #export LESS_TERMCAP_ue=$'\e[0m'
- #export LESS_TERMCAP_us=$'\e[4;1;32m'
- #export LESS_TERMCAP_mr=$'\e[7m'
- #export LESS_TERMCAP_mh=$'\e[2m'
-
-# Support colors in less tput version
-  #export LESS_TERMCAP_mb=$(tput bold; tput setaf 1)
-  #export LESS_TERMCAP_md=$(tput bold; tput setaf 1)
-  #export LESS_TERMCAP_me=$(tput sgr0)
-  #export LESS_TERMCAP_se=$(tput sgr0)
-  #export LESS_TERMCAP_so=$(tput bold; tput setaf 3; tput setab 4)
-  #export LESS_TERMCAP_ue=$(tput sgr0)
-  #export LESS_TERMCAP_us=$(tput smul; tput bold; tput setaf 2)
-  #export LESS_TERMCAP_mr=$(tput rev)
-  #export LESS_TERMCAP_mh=$(tput dim)
-
-
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -52,7 +29,7 @@ if ! shopt -oq posix; then
 fi
 
 # make less more friendly for non-text input files, see lesspipe(1)
-  #[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+#[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
@@ -75,24 +52,45 @@ if [ -n "$force_color_prompt" ]; then
     fi
 fi
 
+# Parrot OS prompt
 if [ "$color_prompt" = yes ]; then
-    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+    PS1="\[\033[0;31m\]\342\224\214\342\224\200\$([[ \$? != 0 ]] && echo \"[\[\033[0;31m\]\342\234\227\[\033[0;37m\]]\342\224\200\")[$(if [[ ${EUID} == 0 ]]; then echo '\[\033[01;31m\]root\[\033[01;33m\]@\[\033[01;96m\]\h'; else echo '\[\033[0;39m\]\u\[\033[01;33m\]@\[\033[01;96m\]\h'; fi)\[\033[0;31m\]]\342\224\200[\[\033[0;32m\]\w\[\033[0;31m\]]\n\[\033[0;31m\]\342\224\224\342\224\200\342\224\200\342\225\274 \[\033[0m\]\[\e[01;33m\]\\$\[\e[0m\] "
 else
-    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+    PS1='┌──[\u@\h]─[\w]\n└──╼ \$ '
 fi
+
+# chroot prompt
+  #if [ "$color_prompt" = yes ]; then
+  #    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+  #else
+  #    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+  #fi
+
+# Set 'man' colors
+if [ "$color_prompt" = yes ]; then
+    man() {
+    env \
+    LESS_TERMCAP_mb=$'\e[01;31m' \
+    LESS_TERMCAP_md=$'\e[01;31m' \
+    LESS_TERMCAP_me=$'\e[0m' \
+    LESS_TERMCAP_se=$'\e[0m' \
+    LESS_TERMCAP_so=$'\e[01;44;33m' \
+    LESS_TERMCAP_ue=$'\e[0m' \
+    LESS_TERMCAP_us=$'\e[01;32m' \
+    man "$@"
+    }
+fi
+
 unset color_prompt force_color_prompt
 
 # If this is an xterm set the title to user@host:dir
-  #case "$TERM" in
-  #xterm*|rxvt*)
-  #    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
-  #    ;;
-  #*)
-  #    ;;
-  #esac
-
-# ZE ONE ?
-PS1='\[\e[38;5;198;1m\]@\[\e[0m\] \[\e[38;5;198m\]\W\[\e[0m\] \[\e[38;5;220m\]\$\[\e[0m\] '
+case "$TERM" in
+xterm*|rxvt*)
+   PS1="\[\033[0;31m\]\342\224\214\342\224\200\$([[ \$? != 0 ]] && echo \"[\[\033[0;31m\]\342\234\227\[\033[0;37m\]]\342\224\200\")[$(if [[ ${EUID} == 0 ]]; then echo '\[\033[01;31m\]root\[\033[01;33m\]@\[\033[01;96m\]\h'; else echo '\[\033[0;39m\]\u\[\033[01;33m\]@\[\033[01;96m\]\h'; fi)\[\033[0;31m\]]\342\224\200[\[\033[0;32m\]\w\[\033[0;31m\]]\n\[\033[0;31m\]\342\224\224\342\224\200\342\224\200\342\225\274 \[\033[0m\]\[\e[01;33m\]\\$\[\e[0m\] "
+   ;;
+*)
+   ;;
+esac
 
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
@@ -110,9 +108,14 @@ fi
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # some more ls aliases
-alias ll='ls -alF'
-alias la='ls -A'
+alias ll='ls -lh'
+alias la='ls -ha'
+alias lla='ls -lah'
 alias l='ls -CF'
+#alias em='emacs -nw'
+alias dd='dd status=progress'
+#alias _='sudo'
+#alias _i='sudo -i'
 
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
@@ -140,3 +143,4 @@ export PATH="$HOME/.cargo/bin/tldr:$PATH"
 # Test fix autocomplete
 bind '"\t":menu-complete'
 
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow'
