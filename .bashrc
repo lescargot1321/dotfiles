@@ -5,6 +5,8 @@
 export EDITOR='vim'
 export MANPAGER='less'
 export VISUAL='vim'
+export PAGER='less'
+export GROFF_NO_SGR=1
 
 # If not running interactively, don't do anything
 case $- in
@@ -66,20 +68,15 @@ fi
   #    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
   #fi
 
-# Set 'man' colors
-if [ "$color_prompt" = yes ]; then
-    man() {
-    env \
-    LESS_TERMCAP_mb=$'\e[01;31m' \
-    LESS_TERMCAP_md=$'\e[01;31m' \
-    LESS_TERMCAP_me=$'\e[0m' \
-    LESS_TERMCAP_se=$'\e[0m' \
-    LESS_TERMCAP_so=$'\e[01;44;33m' \
-    LESS_TERMCAP_ue=$'\e[0m' \
-    LESS_TERMCAP_us=$'\e[01;32m' \
-    man "$@"
-    }
-fi
+# Colors for man pages and less
+export LESS='-R'
+export LESS_TERMCAP_mb=$'\e[1;31m'
+export LESS_TERMCAP_md=$'\e[1;31m'
+export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_so=$'\e[7m'
+export LESS_TERMCAP_se=$'\e[0m'
+export LESS_TERMCAP_us=$'\e[4;1;32m'
+export LESS_TERMCAP_ue=$'\e[0m'
 
 unset color_prompt force_color_prompt
 
@@ -109,8 +106,8 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 
 # some more ls aliases
 alias ll='ls -lh'
-alias la='ls -ha'
-alias lla='ls -lah'
+alias la='ls -hA'
+alias lla='ls -lAh'
 alias l='ls -CF'
 #alias em='emacs -nw'
 alias dd='dd status=progress'
