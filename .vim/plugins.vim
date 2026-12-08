@@ -22,3 +22,12 @@ call s:ensure('yegappan/lsp')
 call s:ensure('tpope/vim-fugitive')
 call s:ensure('sheerun/vim-polyglot')
 
+# updates
+function! s:update_all()
+  for path in glob(s:plugin_dir . '/*', 0, 1)
+    execute '!git -C ' . shellescape(path) . ' pull --ff-only'
+  endfor
+endfunction
+
+command! PluginsUpdate call s:update_all()
+
