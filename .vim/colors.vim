@@ -1,6 +1,6 @@
 set termguicolors
-let g:gruvbox_contrast_dark = 'dark'
-let g:gruvbox_termcolors = 16
+set background=dark
+let g:gruvbox_contrast_dark = 'hard'   " soft | medium | hard
 colorscheme gruvbox
 
   "let g:tokyonight_style = 'night' " available: night, storm
