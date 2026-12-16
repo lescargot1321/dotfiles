@@ -14,10 +14,10 @@ function! s:ensure(repo)
   execute 'set runtimepath+=' . fnameescape(path)
 endfunction
 
-call s:ensure('ghifarit53/tokyonight-vim')
+" call s:ensure('ghifarit53/tokyonight-vim')
 call s:ensure('junegunn/fzf')
+call s:ensure('morhetz/gruvbox')
 call s:ensure('junegunn/fzf.vim')
-call s:ensure('itchyny/lightline.vim')
 call s:ensure('yegappan/lsp')
 call s:ensure('tpope/vim-fugitive')
 call s:ensure('sheerun/vim-polyglot')
